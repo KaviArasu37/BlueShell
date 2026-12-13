@@ -148,6 +148,7 @@ Testing is implemented using Jest, Supertest and an in-memory MongoDB environmen
 
 ## 📚 Documentation
 
+- [Project Portfolio (PDF)](docs/BlueShell-Project-Portfolio.pdf) — 19-page visual walkthrough of the product, architecture and code
 - [Payment Integration & Webhooks](docs/payments.md)
 - [Authentication Architecture](docs/adr/0001-auth-bearer-jwt.md)
 - [Pre-deployment Checks & Known Issues](docs/follow-ups.md)
@@ -157,8 +158,8 @@ Testing is implemented using Jest, Supertest and an in-memory MongoDB environmen
 - JWT-based authentication.
 - Protected administrative endpoints.
 - User-specific data access.
-- API rate limiting.
-- Input and dynamic HTML safety measures.
+- Rate limiting on sign-in, registration and contact flows.
+- Input, id, URL and dynamic HTML safety checks.
 
 Never commit `.env` files, API keys, passwords or other sensitive credentials.
 

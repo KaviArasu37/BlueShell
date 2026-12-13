@@ -1,0 +1,1111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BlueShell — Project Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0b1b2b; --slate:#40556b; --muted:#748498;
+    --line:#d8e4ef; --wash:#f3f8fc;
+    --blue:#2563eb; --sky:#0ea5e9; --sky2:#7dd3fc;
+    --mint:#10b981; --amber:#f59e0b;
+    --sans:"Inter","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+    --mono:"JetBrains Mono",Consolas,"SFMono-Regular",monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#0a1626;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+  @page{size:13.333in 7.5in;margin:0}
+  .slide{position:relative;width:1280px;height:720px;overflow:hidden;background:#fff;page-break-after:always;break-after:page}
+  .slide:last-child{page-break-after:auto;break-after:auto}
+  @media screen{.slide{margin:22px auto;box-shadow:0 28px 80px rgba(0,0,0,.5)}}
+  @media print{.slide{margin:0}}
+
+  /* ---------- shared page chrome ---------- */
+  .pg{position:absolute;inset:0;padding:48px 62px 46px;
+      background:radial-gradient(900px 420px at 100% -12%,#f0f7fd 0%,rgba(240,247,253,0) 62%),#fff}
+  .hdr{display:flex;align-items:center;gap:9px;height:26px}
+  .lg{width:25px;height:25px;flex:0 0 auto}
+  .nm{font-weight:800;font-size:14.5px;letter-spacing:-.2px}
+  .nm b{color:var(--blue)}
+  .sec{margin-left:auto;font-size:9.5px;font-weight:800;letter-spacing:2.4px;text-transform:uppercase;color:#a1b3c5}
+  .ttl{margin-top:25px}
+  .eb{font-size:10.5px;font-weight:800;letter-spacing:2.7px;text-transform:uppercase;color:var(--blue)}
+  h2{font-size:37px;line-height:1.06;letter-spacing:-1.5px;font-weight:800;margin-top:9px}
+  h2 .ac{color:var(--blue)}
+  .lead{margin-top:10px;font-size:14px;line-height:1.5;color:var(--slate);max-width:820px}
+  .body{position:absolute;left:62px;right:62px;top:196px;bottom:60px}
+  .ftr{position:absolute;left:62px;right:62px;bottom:22px;display:flex;justify-content:space-between;align-items:center;
+       border-top:1px solid var(--line);padding-top:9px;font-size:9.5px;letter-spacing:.5px;color:#9aabbb}
+  .ftr b{color:#5b6f83;font-weight:700}
+  .ftr .pn{font-family:var(--mono);font-weight:600;color:#7c8fa2}
+
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 34px rgba(12,40,70,.06)}
+  .li{position:relative;padding-left:25px;font-size:13.1px;line-height:1.4;color:#24394f;margin-bottom:9px}
+  .li:last-child{margin-bottom:0}
+  .li::before{content:"";position:absolute;left:0;top:2px;width:15px;height:15px;border-radius:50%;background:var(--blue)}
+  .li::after{content:"";position:absolute;left:5px;top:5.5px;width:4px;height:7.5px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .li.sm{font-size:12px;margin-bottom:7px}
+  .li.sm::before{width:13px;height:13px}
+  .li.sm::after{left:4.5px;top:4.5px;width:3.5px;height:6.5px}
+
+  .code{position:relative;background:#0a1726;border-radius:15px;overflow:hidden;display:flex;flex-direction:column;
+        box-shadow:0 26px 60px rgba(7,20,38,.32)}
+  .codeh{display:flex;align-items:center;gap:6px;padding:11px 15px;border-bottom:1px solid rgba(148,163,184,.15);background:rgba(255,255,255,.035)}
+  .d{width:8px;height:8px;border-radius:50%}
+  .cf{margin-left:9px;font:600 10px var(--mono);color:#8ea6bd;letter-spacing:.4px}
+  pre{padding:15px 17px;font:400 11.9px/1.6 var(--mono);color:#cfdcea;white-space:pre;overflow:hidden;tab-size:2}
+  pre.sm{font-size:10.9px;line-height:1.62}
+  .k{color:#7dd3fc}.s{color:#8ce7a8}.c{color:#5f7590;font-style:italic}.f{color:#fcd34d}.n{color:#f7a8d8}.p{color:#c4b5fd}
+
+  .fr{border:1px solid #dbe6f0;border-radius:13px;overflow:hidden;background:#fff;box-shadow:0 20px 44px rgba(9,30,54,.15)}
+  .fr .tb{height:24px;display:flex;align-items:center;gap:5px;padding:0 11px;background:#eef4f9;border-bottom:1px solid #e1ebf3}
+  .fr .tb i{width:7px;height:7px;border-radius:50%;background:#c7d6e3}
+  .fr .tb .u{margin-left:8px;font-size:8.5px;color:#8ba0b5;background:#fff;border:1px solid #e2ebf3;border-radius:999px;padding:1.5px 9px;font-family:var(--mono)}
+  .fr img{display:block;width:100%;object-fit:cover;object-position:top center}
+
+  .chip{display:inline-flex;align-items:center;gap:6px;font-size:9.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;
+        color:var(--blue);background:#eaf2fe;border:1px solid #d7e6fd;border-radius:999px;padding:5px 10px}
+  .chip.g{color:#067a55;background:#e7f8f1;border-color:#c9efdf}
+  .chip.a{color:#a15c05;background:#fef4e2;border-color:#f9e4bd}
+
+  /* ---------- cover ---------- */
+  .cover{background:#06111f;color:#f8fafc}
+  .cover .g{position:absolute;inset:0;
+    background-image:linear-gradient(rgba(148,163,184,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.06) 1px,transparent 1px);
+    background-size:54px 54px;-webkit-mask-image:linear-gradient(180deg,#000 34%,transparent 88%);mask-image:linear-gradient(180deg,#000 34%,transparent 88%)}
+  .cover .ga{position:absolute;width:780px;height:640px;right:-160px;top:-200px;background:radial-gradient(closest-side,rgba(37,99,235,.42),transparent)}
+  .cover .gb{position:absolute;width:540px;height:480px;left:-140px;bottom:-190px;background:radial-gradient(closest-side,rgba(14,165,233,.22),transparent)}
+  .cov{position:absolute;inset:0;padding:44px 62px 38px;display:flex;flex-direction:column}
+  .cov-top{display:flex;align-items:center;gap:12px;position:relative}
+  .cov-brand{font-size:20px;font-weight:800;letter-spacing:-.4px}
+  .cov-brand span{color:var(--sky2)}
+  .pill{margin-left:auto;display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(125,211,252,.32);
+        background:rgba(14,165,233,.12);color:#bae6fd;border-radius:999px;padding:7px 14px;font-size:10px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase}
+  .pill i{width:6px;height:6px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399}
+  .cov-hero{display:grid;grid-template-columns:1fr 618px;gap:42px;margin-top:38px;position:relative}
+  .cov-ey{font-size:10.5px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--sky2)}
+  h1{font-size:80px;line-height:.9;letter-spacing:-4.5px;font-weight:800;margin-top:12px}
+  h1 span{color:var(--sky2)}
+  .cov-sub{font-size:14.4px;line-height:1.6;color:#c6d5e4;margin-top:15px;max-width:520px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;max-width:500px}
+  .chips span{font-size:10.5px;font-weight:600;color:#dbe8f5;background:rgba(255,255,255,.06);
+              border:1px solid rgba(148,163,184,.24);border-radius:999px;padding:5px 10px}
+  .cov-links{margin-top:18px;display:grid;gap:8px}
+  .cl{display:flex;align-items:center;gap:9px}
+  .cl .ic{width:26px;height:26px;border-radius:8px;background:rgba(37,99,235,.2);border:1px solid rgba(125,211,252,.25);
+          display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .cl small{display:block;font-size:8.5px;letter-spacing:1.7px;text-transform:uppercase;color:#7d93a9;margin-bottom:1px}
+  .cl b{font-size:12px;font-weight:600;color:#e6eef7;letter-spacing:-.1px}
+  .cov-r{display:grid;grid-template-columns:1fr 1fr;gap:11px;align-content:start}
+  .m{position:relative;border-radius:12px;overflow:hidden;border:1px solid rgba(148,163,184,.24);
+     box-shadow:0 18px 40px rgba(0,0,0,.42);background:#0b1a2c}
+  .m img{width:100%;height:100%;object-fit:cover;object-position:top}
+  .m::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(2,8,20,.62),transparent 44%)}
+  .m em{position:absolute;left:10px;bottom:8px;z-index:2;font-style:normal;font-size:8.5px;font-weight:800;
+        letter-spacing:1.2px;text-transform:uppercase;color:#dcefff}
+  .m.big{grid-column:1/3;height:284px}
+  .m.sm{height:188px}
+  .cov-foot{margin-top:auto;border-top:1px solid rgba(148,163,184,.18);padding-top:13px;display:flex;
+            justify-content:space-between;align-items:center;font-size:10px;letter-spacing:.6px;color:#8ba0b5}
+  .cov-foot .tag{color:var(--sky2);font-weight:800;letter-spacing:1.6px;text-transform:uppercase;font-size:9.5px}
+</style>
+</head>
+<body>
+
+<!-- ============ 01 · COVER ============ -->
+<section class="slide cover">
+  <div class="g"></div><div class="ga"></div><div class="gb"></div>
+  <div class="cov">
+    <div class="cov-top">
+      <svg class="lg" viewBox="0 0 64 64" aria-hidden="true" style="width:34px;height:34px">
+        <defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7dd3fc"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>
+        <path d="M32 6c14.5 0 25 10.5 25 23.5C57 42 46.5 51 34 51c-9.5 0-17-6-17-14.5C17 29 23 23 30 23c5.5 0 9.5 3.5 9.5 8 0 3.8-2.8 6.5-6.2 6.5-2.6 0-4.6-1.7-4.6-4 0-2 1.5-3.5 3.4-3.5" fill="none" stroke="url(#lg1)" stroke-width="3.8" stroke-linecap="round"/>
+        <path d="M18.5 44C12 40 8.5 34 8.5 27 8.5 14.5 19 6 32 6" fill="none" stroke="url(#lg1)" stroke-width="3.8" stroke-linecap="round"/>
+      </svg>
+      <div class="cov-brand">Blue<span>Shell</span></div>
+      <div class="pill"><i></i>Live on Render</div>
+    </div>
+
+    <div class="cov-hero">
+      <div>
+        <div class="cov-ey">Full-Stack E-Commerce Platform</div>
+        <h1>Blue<span>Shell</span></h1>
+        <p class="cov-sub">A customer storefront and an admin dashboard built end to end — secure sessions, cart and wishlist, a 174-product catalogue and Razorpay payments. Designed, engineered and shipped by a team of four.</p>
+        <div class="chips">
+          <span>Node.js</span><span>Express.js</span><span>MongoDB</span><span>Mongoose</span><span>JWT</span><span>Razorpay</span><span>Tailwind CSS</span><span>Jest</span>
+        </div>
+        <div class="cov-links">
+          <div class="cl">
+            <span class="ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2.4" stroke-linecap="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span>
+            <div><small>Live demo</small><b>blueshell-5vcx.onrender.com</b></div>
+          </div>
+          <div class="cl">
+            <span class="ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="#7dd3fc"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.1-1.47-1.1-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg></span>
+            <div><small>Source code</small><b>github.com/KaviArasu37/BlueShell</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cov-r">
+        <figure class="m big"><img src="screenshots/home.png" alt="BlueShell storefront home"><em>Storefront</em></figure>
+        <figure class="m sm"><img src="screenshots/shop.png" alt="Shop catalogue"><em>Shop</em></figure>
+        <figure class="m sm"><img src="screenshots/admin-dashboard.png" alt="Admin dashboard"><em>Admin</em></figure>
+      </div>
+    </div>
+
+    <div class="cov-foot">
+      <div><b style="color:#dbe8f5">BlueShell</b> &nbsp;·&nbsp; Team E-Commerce Project &nbsp;·&nbsp; 2026</div>
+      <div class="tag">Built together, designed for better shopping</div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;height:100%}
+  .why{margin-top:15px;background:linear-gradient(135deg,#eef6ff,#edf7fd);border:1px solid #d6e8fb;border-radius:14px;padding:15px 17px}
+  .why .qh{font-size:9px;font-weight:800;letter-spacing:2px;color:var(--blue);text-transform:uppercase}
+  .why p{font-size:12.4px;line-height:1.5;color:#2b4258;margin-top:6px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:15px}
+  .st{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 10px 24px rgba(12,40,70,.05)}
+  .st b{display:block;font-size:25px;letter-spacing:-1px;font-weight:800;color:var(--ink)}
+  .st span{display:block;font-size:9px;letter-spacing:1.2px;text-transform:uppercase;color:#8698aa;font-weight:700;margin-top:1px}
+  .glance{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 38px rgba(12,40,70,.08);padding:4px 20px;height:100%;display:flex;flex-direction:column}
+  .glance h3{font-size:9px;letter-spacing:2.2px;text-transform:uppercase;color:#8698aa;font-weight:800;padding:16px 0 5px}
+  .glance dl{display:flex;flex-direction:column;justify-content:space-around;flex:1}
+  .gr{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:9px 0;border-top:1px solid #eef4f9;font-size:12px}
+  .gr:first-child{border-top:0}
+  .gr dt{color:#8698aa;font-weight:600;white-space:nowrap}
+  .gr dd{color:#1d3348;font-weight:700;text-align:right;font-size:11.6px}
+
+  .feat{display:grid;grid-template-columns:1fr 1fr;gap:24px;height:100%}
+  .fc{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 16px 38px rgba(12,40,70,.07);padding:20px 24px 18px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+  .fmeta{margin-top:auto;padding-top:12px;border-top:1px dashed #e2ecf5;display:flex;gap:16px;font-size:8.6px;letter-spacing:.4px;color:#8296a9;text-transform:uppercase;font-weight:700}
+  .fmeta b{color:#17324a;font-weight:800}
+  .fc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(#2563eb,#0ea5e9)}
+  .fc.b::before{background:linear-gradient(#0ea5e9,#10b981)}
+  .fh{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .fh .ic{width:33px;height:33px;border-radius:10px;background:#eaf2fe;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .fc.b .fh .ic{background:#e7f8f1}
+  .fh h3{font-size:14.5px;font-weight:800;letter-spacing:-.3px}
+  .fh small{display:block;font-size:8.5px;letter-spacing:1.6px;text-transform:uppercase;color:#93a6b8;font-weight:700;margin-top:2px}
+
+  .tech{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:13px;height:100%}
+  .tc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 15px;box-shadow:0 12px 28px rgba(12,40,70,.06);display:flex;flex-direction:column}
+  .tc .ic{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:#eef5fd;margin-bottom:9px}
+  .tc h4{font-size:8.5px;letter-spacing:1.5px;text-transform:uppercase;color:#93a6b8;font-weight:800}
+  .tc b{font-size:13.6px;font-weight:800;letter-spacing:-.3px;margin-top:2px}
+  .tc p{font-size:10.5px;line-height:1.42;color:#5b7085;margin-top:5px}
+</style>
+
+<!-- ============ 02 · ABOUT ============ -->
+<section class="slide">
+  <div class="pg">
+    <div class="hdr">
+      <svg class="lg" viewBox="0 0 64 64"><path d="M32 6c14.5 0 25 10.5 25 23.5C57 42 46.5 51 34 51c-9.5 0-17-6-17-14.5C17 29 23 23 30 23c5.5 0 9.5 3.5 9.5 8 0 3.8-2.8 6.5-6.2 6.5-2.6 0-4.6-1.7-4.6-4 0-2 1.5-3.5 3.4-3.5" fill="none" stroke="#2563eb" stroke-width="3.8" stroke-linecap="round"/><path d="M18.5 44C12 40 8.5 34 8.5 27 8.5 14.5 19 6 32 6" fill="none" stroke="#0ea5e9" stroke-width="3.8" stroke-linecap="round"/></svg>
+      <div class="nm">Blue<b>Shell</b></div><div class="sec">About the project</div>
+    </div>
+    <div class="ttl">
+      <div class="eb">The product</div>
+      <h2>What BlueShell is <span class="ac">and what it does</span></h2>
+    </div>
+    <div class="body">
+      <div class="about-grid">
+        <div>
+          <p style="font-size:13.4px;line-height:1.6;color:#3b5266">BlueShell is a team-developed e-commerce web application built to give customers a seamless online shopping experience — and to give the store owner one place to run it. It pairs a customer-facing storefront with an administrative dashboard for managing products, orders and customer operations.</p>
+          <div class="why">
+            <div class="qh">Why we built it</div>
+            <p>To practise building a complete, production-style platform end to end: a real database, real authentication, real payments and a real admin workspace — not a tutorial clone. Every screen in this portfolio is the deployed app.</p>
+          </div>
+          <div class="stats">
+            <div class="st"><b>174</b><span>Products listed</span></div>
+            <div class="st"><b>14</b><span>Categories</span></div>
+            <div class="st"><b>81</b><span>REST endpoints</span></div>
+            <div class="st"><b>11</b><span>MongoDB collections</span></div>
+          </div>
+        </div>
+        <div class="glance">
+          <h3>At a glance</h3>
+          <dl>
+            <div class="gr"><dt>Type</dt><dd>Full-stack web application</dd></div>
+            <div class="gr"><dt>Parts</dt><dd>Storefront + Admin dashboard</dd></div>
+            <div class="gr"><dt>Catalogue</dt><dd>174 products across 14 categories</dd></div>
+            <div class="gr"><dt>Payments</dt><dd>Razorpay + Cash on Delivery</dd></div>
+            <div class="gr"><dt>Auth</dt><dd>JWT with server-enforced admin role</dd></div>
+            <div class="gr"><dt>Testing</dt><dd>Jest + Supertest (615 tests)</dd></div>
+            <div class="gr"><dt>Hosting</dt><dd>Render — one service for API + UI</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+    <div class="ftr"><div><b>BlueShell</b> · Team E-Commerce Project</div><div class="pn">02 / 19</div></div>
+  </div>
+</section>
+
+<!-- ============ 03 · FEATURES ============ -->
+<section class="slide">
+  <div class="pg">
+    <div class="hdr">
+      <svg class="lg" viewBox="0 0 64 64"><path d="M32 6c14.5 0 25 10.5 25 23.5C57 42 46.5 51 34 51c-9.5 0-17-6-17-14.5C17 29 23 23 30 23c5.5 0 9.5 3.5 9.5 8 0 3.8-2.8 6.5-6.2 6.5-2.6 0-4.6-1.7-4.6-4 0-2 1.5-3.5 3.4-3.5" fill="none" stroke="#2563eb" stroke-width="3.8" stroke-linecap="round"/><path d="M18.5 44C12 40 8.5 34 8.5 27 8.5 14.5 19 6 32 6" fill="none" stroke="#0ea5e9" stroke-width="3.8" stroke-linecap="round"/></svg>
+      <div class="nm">Blue<b>Shell</b></div><div class="sec">Key features</div>
+    </div>
+    <div class="ttl">
+      <div class="eb">What it does</div>
+      <h2>Customer storefront <span class="ac">and admin tools</span></h2>
+      <p class="lead">Both halves of the product are live on the deployed store and share one account system.</p>
+    </div>
+    <div class="body">
+      <div class="feat">
+        <div class="fc">
+          <div class="fh">
+            <span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></span>
+            <div><h3>Customer experience</h3><small>Storefront</small></div>
+          </div>
+          <div class="li">Registration and sign-in with bcrypt-hashed passwords</div>
+          <div class="li">JWT sessions that can be revoked instantly</div>
+          <div class="li">Browse, filter and sort across 14 categories</div>
+          <div class="li">Quick view with pricing, discount and stock</div>
+          <div class="li">A persistent cart and wishlist per account</div>
+          <div class="li">Guest cart carried into the account on login</div>
+          <div class="li">Coupon codes and a clear order summary</div>
+          <div class="li">Order history with status tracking</div>
+          <div class="fmeta"><span><b>14</b> categories</span><span><b>Cart + wishlist</b></span><span><b>Order tracking</b></span></div>
+        </div>
+        <div class="fc b">
+          <div class="fh">
+            <span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+            <div><h3>Admin, payments and security</h3><small>Platform</small></div>
+          </div>
+          <div class="li">Admin dashboard for the entire catalogue</div>
+          <div class="li">Products, orders, customers and categories</div>
+          <div class="li">Razorpay online payments plus COD</div>
+          <div class="li">Signed webhooks and automatic refunds</div>
+          <div class="li">Server-enforced admin role on every admin route</div>
+          <div class="li">Ownership guards on carts, wishlists and orders</div>
+          <div class="li">Input, URL and dynamic-HTML safety checks</div>
+          <div class="li">615 automated tests with Jest and Supertest</div>
+          <div class="fmeta"><span><b>8</b> admin modules</span><span><b>Razorpay + COD</b></span><span><b>615 tests</b></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="ftr"><div><b>BlueShell</b> · Team E-Commerce Project</div><div class="pn">03 / 19</div></div>
+  </div>
+</section>
+
+<!-- ============ 04 · TECH STACK ============ -->
+<section class="slide">
+  <div class="pg">
+    <div class="hdr">
+      <svg class="lg" viewBox="0 0 64 64"><path d="M32 6c14.5 0 25 10.5 25 23.5C57 42 46.5 51 34 51c-9.5 0-17-6-17-14.5C17 29 23 23 30 23c5.5 0 9.5 3.5 9.5 8 0 3.8-2.8 6.5-6.2 6.5-2.6 0-4.6-1.7-4.6-4 0-2 1.5-3.5 3.4-3.5" fill="none" stroke="#2563eb" stroke-width="3.8" stroke-linecap="round"/><path d="M18.5 44C12 40 8.5 34 8.5 27 8.5 14.5 19 6 32 6" fill="none" stroke="#0ea5e9" stroke-width="3.8" stroke-linecap="round"/></svg>
+      <div class="nm">Blue<b>Shell</b></div><div class="sec">Tech stack</div>
+    </div>
+    <div class="ttl">
+      <div class="eb">Tools and technologies</div>
+      <h2>One stack, <span class="ac">chosen on purpose</span></h2>
+      <p class="lead">A small, familiar set of tools — picked so the whole team could ship and maintain it.</p>
+    </div>
+    <div class="body">
+      <div class="tech">
+        <div class="tc"><div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></div><h4>Frontend</h4><b>HTML · CSS · JavaScript</b><p>Ten pages sharing one API client and auth state.</p></div>
+        <div class="tc"><div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2.2" stroke-linecap="round"><path d="M4 20c8 0 16-8 16-16C12 4 4 12 4 20z"/><path d="M4 20 14 10"/></svg></div><h4>Styling</h4><b>Tailwind CSS</b><p>Utility-first layout for storefront and admin.</p></div>
+        <div class="tc"><div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="6" rx="1.6"/><rect x="3" y="14" width="18" height="6" rx="1.6"/><path d="M7 7h.01M7 17h.01"/></svg></div><h4>Backend</h4><b>Node.js + Express</b><p>81 REST endpoints in focused route modules.</p></div>
+        <div class="tc"><div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.2" stroke-linecap="round"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div><h4>Database</h4><b>MongoDB</b><p>Eleven collections modelled with Mongoose.</p></div>
+        <div class="tc"><div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.2" stroke-linecap="round"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></div><h4>Data layer</h4><b>Mongoose</b><p>Validation, indexes, hooks and population.</p></div>
+        <div class="tc"><div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><h4>Authentication</h4><b>JWT · HS256</b><p>Versioned bearer tokens with instant revocation.</p></div>
+        <div class="tc"><div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/></svg></div><h4>Payments</h4><b>Razorpay</b><p>Standard Checkout, signed webhooks and refunds.</p></div>
+        <div class="tc"><div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2.2" stroke-linecap="round"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div><h4>Testing</h4><b>Jest + Supertest</b><p>615 tests against an in-memory MongoDB.</p></div>
+        <div class="tc"><div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v10M8 9l4 4 4-4"/><path d="M4 15v4h16v-4"/></svg></div><h4>Deployment</h4><b>Render</b><p>One service serves the API and static frontend.</p></div>
+      </div>
+    </div>
+    <div class="ftr"><div><b>BlueShell</b> · Team E-Commerce Project</div><div class="pn">04 / 19</div></div>
+  </div>
+</section>
+
+<style>
+  .arch{display:grid;grid-template-columns:1fr 70px 1.16fr 70px 1fr;height:286px}
+  .acol{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 17px;box-shadow:0 14px 34px rgba(12,40,70,.07);display:flex;flex-direction:column}
+  .acol .ah{display:flex;align-items:center;gap:7px;font-size:9px;letter-spacing:1.8px;text-transform:uppercase;color:#94a8bb;font-weight:800}
+  .acol h3{font-size:18px;font-weight:800;letter-spacing:-.5px;margin-top:3px}
+  .acol .at{font-size:9px;color:#7d93a8;font-family:var(--mono);margin-top:2px}
+  .acol ul{margin-top:11px;display:grid;gap:5px}
+  .acol ul li{list-style:none;font-size:11px;color:#3f566b;padding-left:13px;position:relative;line-height:1.35}
+  .acol ul li::before{content:"";position:absolute;left:0;top:4.5px;width:5px;height:5px;border-radius:50%;background:#bcd0e2}
+  .aconn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0 6px}
+  .aconn .ln{width:100%;height:2px;background:linear-gradient(90deg,#d3e2f0,#2563eb,#d3e2f0);position:relative}
+  .aconn .ln::after{content:"";position:absolute;right:0;top:-3px;border-left:6px solid #2563eb;border-top:4px solid transparent;border-bottom:4px solid transparent}
+  .aconn .lb{font-size:7.5px;letter-spacing:.6px;text-transform:uppercase;color:#8fa4b8;font-weight:700;text-align:center;line-height:1.35;font-family:var(--mono)}
+  .life{margin-top:16px;background:#0a1726;border-radius:16px;padding:15px 17px;display:grid;grid-template-columns:repeat(6,1fr);gap:10px;box-shadow:0 18px 44px rgba(7,20,38,.24)}
+  .life .s{position:relative;padding-top:21px}
+  .life .s b{position:absolute;left:0;top:0;width:17px;height:17px;border-radius:50%;background:rgba(125,211,252,.16);border:1px solid rgba(125,211,252,.4);color:#7dd3fc;font-size:8.5px;display:flex;align-items:center;justify-content:center;font-weight:700}
+  .life .s h5{font-size:10.5px;font-weight:700;color:#e6eef7}
+  .life .s p{font-size:8.6px;color:#8fa6bd;line-height:1.38;margin-top:2px}
+
+  .dbg{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:11px;height:calc(100% - 30px)}
+  .db{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 12px;box-shadow:0 10px 26px rgba(12,40,70,.05);position:relative;overflow:hidden}
+  .db::before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,#2563eb,#7dd3fc)}
+  .db h4{font-family:var(--mono);font-size:11px;font-weight:600;color:#0d2b45;letter-spacing:-.2px;margin-top:3px}
+  .db p{font-size:9.2px;line-height:1.38;color:#5b7085;margin-top:3px}
+  .db .n{position:absolute;right:9px;top:7px;font-size:7.5px;color:#c0ccd8;font-family:var(--mono)}
+  .db.note{background:linear-gradient(140deg,#0a1726,#0f2a44);border-color:#12324e}
+  .db.note::before{display:none}
+  .db.note h4{color:#7dd3fc;margin-top:1px}
+  .db.note ul{margin-top:6px;display:grid;gap:4px}
+  .db.note li{list-style:none;font-size:8.6px;line-height:1.35;color:#a9bed2;padding-left:9px;position:relative}
+  .db.note li::before{content:"";position:absolute;left:0;top:4px;width:4px;height:4px;border-radius:50%;background:#7dd3fc}
+  .dnote{margin-top:11px;font-size:9.4px;color:#7d8fa1;letter-spacing:.2px}
+
+  .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:11px;height:282px}
+  .fs{background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px 14px;box-shadow:0 14px 32px rgba(12,40,70,.06);display:flex;flex-direction:column}
+  .fs .num{width:29px;height:29px;border-radius:9px;background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#fff;font-weight:800;font-size:12.5px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(37,99,235,.28)}
+  .fs h4{font-size:12.4px;font-weight:800;letter-spacing:-.2px;margin-top:10px}
+  .fs p{font-size:10.2px;line-height:1.45;color:#5b7085;margin-top:4px}
+  .fs .tag{margin-top:auto;font-size:8px;font-family:var(--mono);color:#8ba0b5;padding-top:8px;border-top:1px dashed #e4edf5}
+  .guar{margin-top:15px;display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+  .gd{display:flex;gap:9px;align-items:flex-start;background:#f4f9fe;border:1px solid #dceaf8;border-radius:12px;padding:11px 13px}
+  .gd .ic{width:26px;height:26px;border-radius:8px;background:#e4f0fd;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .gd b{font-size:11px;font-weight:800;color:#12324e}
+  .gd p{font-size:9.2px;color:#5b7085;margin-top:2px;line-height:1.4}
+</style>
+
+<!-- ============ 05 · ARCHITECTURE ============ -->
+<section class="slide">
+  <div class="pg">
+    <div class="hdr">
+      <svg class="lg" viewBox="0 0 64 64"><path d="M32 6c14.5 0 25 10.5 25 23.5C57 42 46.5 51 34 51c-9.5 0-17-6-17-14.5C17 29 23 23 30 23c5.5 0 9.5 3.5 9.5 8 0 3.8-2.8 6.5-6.2 6.5-2.6 0-4.6-1.7-4.6-4 0-2 1.5-3.5 3.4-3.5" fill="none" stroke="#2563eb" stroke-width="3.8" stroke-linecap="round"/><path d="M18.5 44C12 40 8.5 34 8.5 27 8.5 14.5 19 6 32 6" fill="none" stroke="#0ea5e9" stroke-width="3.8" stroke-linecap="round"/></svg>
+      <div class="nm">Blue<b>Shell</b></div><div class="sec">System architecture</div>
+    </div>
+    <div class="ttl">
+      <div class="eb">How it fits together</div>
+      <h2>A single service, <span class="ac">three clear layers</span></h2>
+      <p class="lead">The frontend talks to one Express API over HTTPS; the API is the only thing that touches MongoDB.</p>
+    </div>
+    <div class="body">
+      <div class="arch">
+        <div class="acol">
+          <div class="ah"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.4"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Client</div>
+          <h3>Frontend</h3><div class="at">HTML5 · JavaScript · Tailwind</div>
+          <ul>
+            <li>10 pages: shop, cart, account, admin…</li>
+            <li>One shared API client and auth state</li>
+            <li>Guest cart carried into the account</li>
+            <li>Razorpay Checkout in the browser</li>
+            <li>Served as static files by Render</li>
+          </ul>
+        </div>
+        <div class="aconn"><div class="lb">HTTPS · JSON<br>JWT Bearer</div><div class="ln"></div><div class="lb">same origin</div></div>
+        <div class="acol" style="border-color:#bcd7f5;box-shadow:0 18px 40px rgba(37,99,235,.12)">
+          <div class="ah"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.4"><rect x="3" y="4" width="18" height="6" rx="1.6"/><rect x="3" y="14" width="18" height="6" rx="1.6"/><path d="M7 7h.01M7 17h.01"/></svg>Server</div>
+          <h3>REST API</h3><div class="at">Node.js · Express · ~81 endpoints</div>
+          <ul>
+            <li>JWT auth with DB-checked token version</li>
+            <li>Ownership guards on personal data</li>
+            <li>Input, URL and body validation</li>
+            <li>Rate limits on auth and contact flows</li>
+            <li>Razorpay service layer + webhooks</li>
+          </ul>
+        </div>
+        <div class="aconn"><div class="lb">Mongoose<br>ODM</div><div class="ln" style="background:linear-gradient(90deg,#d3e2f0,#10b981,#d3e2f0)"></div><div class="lb">indexed</div></div>
+        <div class="acol">
+          <div class="ah"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.4"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/></svg>Storage</div>
+          <h3>MongoDB</h3><div class="at">11 collections · Mongoose</div>
+          <ul>
+            <li>Schemas with validation and indexes</li>
+            <li>Sparse unique Razorpay ids</li>
+            <li>Idempotent webhook event log</li>
+            <li>Cart restored when checkout fails</li>
+            <li>Atlas-hosted in production</li>
+          </ul>
+        </div>
+      </div>
+      <div class="life">
+        <div class="s"><b>1</b><h5>Request</h5><p>fetch call with a bearer token</p></div>
+        <div class="s"><b>2</b><h5>Route</h5><p>matched to one of ~81 endpoints</p></div>
+        <div class="s"><b>3</b><h5>Authenticate</h5><p>verify JWT, re-check tokenVersion</p></div>
+        <div class="s"><b>4</b><h5>Authorize</h5><p>self-or-admin, or a scoped guest id</p></div>
+        <div class="s"><b>5</b><h5>Validate</h5><p>ids, bodies, URLs, quantities</p></div>
+        <div class="s"><b>6</b><h5>Respond</h5><p>JSON without internal details</p></div>
+      </div>
+    </div>
+    <div class="ftr"><div><b>BlueShell</b> · Team E-Commerce Project</div><div class="pn">05 / 19</div></div>
+  </div>
+</section>
+
+<!-- ============ 06 · DATABASE ============ -->
+<section class="slide">
+  <div class="pg">
+    <div class="hdr">
+      <svg class="lg" viewBox="0 0 64 64"><path d="M32 6c14.5 0 25 10.5 25 23.5C57 42 46.5 51 34 51c-9.5 0-17-6-17-14.5C17 29 23 23 30 23c5.5 0 9.5 3.5 9.5 8 0 3.8-2.8 6.5-6.2 6.5-2.6 0-4.6-1.7-4.6-4 0-2 1.5-3.5 3.4-3.5" fill="none" stroke="#2563eb" stroke-width="3.8" stroke-linecap="round"/><path d="M18.5 44C12 40 8.5 34 8.5 27 8.5 14.5 19 6 32 6" fill="none" stroke="#0ea5e9" stroke-width="3.8" stroke-linecap="round"/></svg>
+      <div class="nm">Blue<b>Shell</b></div><div class="sec">Database design</div>
+    </div>
+    <div class="ttl">
+      <div class="eb">Data model</div>
+      <h2>Eleven collections, <span class="ac">modelled with Mongoose</span></h2>
+    </div>
+    <div class="body">
+      <div class="dbg">
+        <div class="db"><span class="n">01</span><h4>User</h4><p>Name, email, bcrypt hash, role and tokenVersion for session revocation.</p></div>
+        <div class="db"><span class="n">02</span><h4>Product</h4><p>Price, old price, images, category, rating, stock and Active/Disabled status.</p></div>
+        <div class="db"><span class="n">03</span><h4>Category</h4><p>Admin-managed catalogue groups that drive the shop filters.</p></div>
+        <div class="db"><span class="n">04</span><h4>Banner</h4><p>Homepage promos with image and a validated button link.</p></div>
+        <div class="db"><span class="n">05</span><h4>Cart</h4><p>One cart per owner, with item snapshots and quantities, merged from guests.</p></div>
+        <div class="db"><span class="n">06</span><h4>Wishlist</h4><p>Saved products scoped to the signed-in user or guest id.</p></div>
+        <div class="db"><span class="n">07</span><h4>Order</h4><p>Items, shipping address, totals, coupon, seven statuses and payment state.</p></div>
+        <div class="db"><span class="n">08</span><h4>Payment</h4><p>Provider ids, attempts, paid time and a full refund history.</p></div>
+        <div class="db"><span class="n">09</span><h4>WebhookEvent</h4><p>Event-id dedupe with a 30-day TTL so a replay is a no-op.</p></div>
+        <div class="db"><span class="n">10</span><h4>Settings</h4><p>Store name, delivery fee, free-shipping threshold, GST and announcement.</p></div>
+        <div class="db"><span class="n">11</span><h4>Contact</h4><p>Messages sent through the storefront contact form.</p></div>
+        <div class="db note"><h4>Relationships</h4><ul>
+          <li>User → Cart, Wishlist, Order</li>
+          <li>Order → Payment → refunds[]</li>
+          <li>WebhookEvent dedupes replays</li>
+        </ul></div>
+      </div>
+      <div class="dnote">Sparse unique indexes on <b>razorpayOrderId</b> / <b>razorpayPaymentId</b> · tokenVersion is bumped on password change · failed checkouts restore the cart atomically.</div>
+    </div>
+    <div class="ftr"><div><b>BlueShell</b> · Team E-Commerce Project</div><div class="pn">06 / 19</div></div>
+  </div>
+</section>
+
+<!-- ============ 07 · PAYMENT FLOW ============ -->
+<section class="slide">
+  <div class="pg">
+    <div class="hdr">
+      <svg class="lg" viewBox="0 0 64 64"><path d="M32 6c14.5 0 25 10.5 25 23.5C57 42 46.5 51 34 51c-9.5 0-17-6-17-14.5C17 29 23 23 30 23c5.5 0 9.5 3.5 9.5 8 0 3.8-2.8 6.5-6.2 6.5-2.6 0-4.6-1.7-4.6-4 0-2 1.5-3.5 3.4-3.5" fill="none" stroke="#2563eb" stroke-width="3.8" stroke-linecap="round"/><path d="M18.5 44C12 40 8.5 34 8.5 27 8.5 14.5 19 6 32 6" fill="none" stroke="#0ea5e9" stroke-width="3.8" stroke-linecap="round"/></svg>
+      <div class="nm">Blue<b>Shell</b></div><div class="sec">Payment flow</div>
+    </div>
+    <div class="ttl">
+      <div class="eb">Online payments</div>
+      <h2>Safe by design, <span class="ac">idempotent by default</span></h2>
+      <p class="lead">Online orders move through five steps — and every transition can safely run twice.</p>
+    </div>
+    <div class="body">
+      <div class="flow">
+        <div class="fs"><div class="num">1</div><h4>Order created</h4><p>Saved as Pending. A 30-minute payment window starts, with a 5-minute grace period.</p><div class="tag">POST /api/orders</div></div>
+        <div class="fs"><div class="num">2</div><h4>Razorpay order</h4><p>The amount is read from the database — never from the browser request.</p><div class="tag">POST /api/payments</div></div>
+        <div class="fs"><div class="num">3</div><h4>Checkout</h4><p>The customer pays through Razorpay Standard Checkout in the browser.</p><div class="tag">checkout.js</div></div>
+        <div class="fs"><div class="num">4</div><h4>Confirmation</h4><p>Browser callback plus a signed webhook mark the order paid — exactly once.</p><div class="tag">/api/payments/razorpay/webhook</div></div>
+        <div class="fs"><div class="num">5</div><h4>Safety net</h4><p>Unpaid orders expire and restore the cart. Late or duplicate payments are refunded.</p><div class="tag">expiry sweep · markPaid</div></div>
+      </div>
+      <div class="guar">
+        <div class="gd"><span class="ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span><div><b>Amount from the database</b><p>Totals are stored server-side; a tampered client can't change the price.</p></div></div>
+        <div class="gd"><span class="ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>30-minute window + grace</b><p>Late payments at the deadline still land before the order is cancelled.</p></div></div>
+        <div class="gd"><span class="ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Conditional, idempotent writes</b><p>Concurrent verify and webhook calls can only apply one winner.</p></div></div>
+      </div>
+    </div>
+    <div class="ftr"><div><b>BlueShell</b> · Team E-Commerce Project</div><div class="pn">07 / 19</div></div>
+  </div>
+</section>
+
+<style>
+  .cw{display:grid;grid-template-columns:338px 1fr;gap:30px;height:100%}
+  .cw-l{display:flex;flex-direction:column;min-width:0}
+  .cw-l .num{font-family:var(--mono);font-size:10px;color:#9db0c2;font-weight:600;letter-spacing:1px}
+  .cw-l h3{font-size:24px;line-height:1.13;letter-spacing:-.9px;font-weight:800;margin-top:7px}
+  .path{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:9px;color:#4c6b86;background:#eff6fc;border:1px solid #dbe9f5;border-radius:7px;padding:5px 8px;margin-top:11px;align-self:flex-start;white-space:nowrap}
+  .cw-l .li{font-size:11.6px;margin-bottom:8px;padding-left:22px;line-height:1.42}
+  .cw-l .li::before{width:14px;height:14px;top:2px}
+  .cw-l .li::after{left:4.5px;top:5px;width:3.5px;height:6.5px}
+  .whybox{margin-top:auto;background:#0a1726;border-radius:12px;padding:12px 14px}
+  .whybox small{display:block;font-size:7.5px;letter-spacing:1.9px;text-transform:uppercase;color:#7dd3fc;font-weight:800;margin-bottom:4px}
+  .whybox p{font-size:10.2px;line-height:1.5;color:#b6c9da}
+  .cw-r{display:flex;flex-direction:column;gap:11px;min-width:0}
+</style>
+
+<!-- ============ 08 · CODE 1 ============ -->
+<section class="slide">
+  <div class="pg">
+    <div class="hdr">
+      <svg class="lg" viewBox="0 0 64 64"><path d="M32 6c14.5 0 25 10.5 25 23.5C57 42 46.5 51 34 51c-9.5 0-17-6-17-14.5C17 29 23 23 30 23c5.5 0 9.5 3.5 9.5 8 0 3.8-2.8 6.5-6.2 6.5-2.6 0-4.6-1.7-4.6-4 0-2 1.5-3.5 3.4-3.5" fill="none" stroke="#2563eb" stroke-width="3.8" stroke-linecap="round"/><path d="M18.5 44C12 40 8.5 34 8.5 27 8.5 14.5 19 6 32 6" fill="none" stroke="#0ea5e9" stroke-width="3.8" stroke-linecap="round"/></svg>
+      <div class="nm">Blue<b>Shell</b></div><div class="sec">Code walkthrough 01</div>
+    </div>
+    <div class="body" style="top:150px">
+      <div class="cw">
+        <div class="cw-l">
+          <div class="num">WALKTHROUGH 01</div>
+          <h3>Secure sessions that can be revoked</h3>
+          <div class="path">backend/utils/token.js · middleware/auth.js</div>
+          <div style="margin-top:16px">
+            <div class="li">Tokens are signed HS256 with a fixed algorithm allow-list.</div>
+            <div class="li">The payload holds only the user id and a version number.</div>
+            <div class="li">Every request re-loads the user and compares the version.</div>
+            <div class="li">A password change bumps tokenVersion and ends old sessions.</div>
+          </div>
+          <div class="whybox">
+            <small>Why it matters</small>
+            <p>Signing out has to mean something. Storing the role in the token would let a demoted admin keep access until expiry — so we read the role and version from the database on every request.</p>
+          </div>
+        </div>
+        <div class="cw-r">
+          <div class="code">
+            <div class="codeh"><span class="d" style="background:#ff5f57"></span><span class="d" style="background:#febc2e"></span><span class="d" style="background:#28c840"></span><span class="cf">utils/token.js</span></div>
+<pre><span class="c">// sign a short-lived, versioned token</span>
+<span class="k">function</span> <span class="f">signToken</span>(user) {
+  <span class="k">return</span> jwt.<span class="f">sign</span>(
+    { sub: <span class="f">String</span>(user._id), ver: user.tokenVersion },
+    config.jwtSecret,
+    { expiresIn: config.jwtExpiresIn, <span class="p">algorithm</span>: <span class="s">"HS256"</span> }
+  );
+}</pre>
+          </div>
+          <div class="code" style="flex:1">
+            <div class="codeh"><span class="d" style="background:#ff5f57"></span><span class="d" style="background:#febc2e"></span><span class="d" style="background:#28c840"></span><span class="cf">middleware/auth.js</span></div>
+<pre><span class="c">// checked on EVERY authenticated request</span>
+<span class="k">const</span> user = <span class="k">await</span> User.<span class="f">findById</span>(payload.sub);
+<span class="k">if</span> (!user || payload.ver !== user.tokenVersion)
+  <span class="k">return</span> <span class="k">null</span>;   <span class="c">// → 401 Invalid or expired session</span></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ftr"><div><b>BlueShell</b> · Team E-Commerce Project</div><div class="pn">08 / 19</div></div>
+  </div>
+</section>
+
+<!-- ============ 09 · CODE 2 ============ -->
+<section class="slide">
+  <div class="pg">
+    <div class="hdr">
+      <svg class="lg" viewBox="0 0 64 64"><path d="M32 6c14.5 0 25 10.5 25 23.5C57 42 46.5 51 34 51c-9.5 0-17-6-17-14.5C17 29 23 23 30 23c5.5 0 9.5 3.5 9.5 8 0 3.8-2.8 6.5-6.2 6.5-2.6 0-4.6-1.7-4.6-4 0-2 1.5-3.5 3.4-3.5" fill="none" stroke="#2563eb" stroke-width="3.8" stroke-linecap="round"/><path d="M18.5 44C12 40 8.5 34 8.5 27 8.5 14.5 19 6 32 6" fill="none" stroke="#0ea5e9" stroke-width="3.8" stroke-linecap="round"/></svg>
+      <div class="nm">Blue<b>Shell</b></div><div class="sec">Code walkthrough 02</div>
+    </div>
+    <div class="body" style="top:150px">
+      <div class="cw">
+        <div class="cw-l">
+          <div class="num">WALKTHROUGH 02</div>
+          <h3>Every request touches only its own data</h3>
+          <div class="path">backend/middleware/owner.js</div>
+          <div style="margin-top:16px">
+            <div class="li">Signed in: the target id is always the token's user.</div>
+            <div class="li">A different claimed id is rejected with 403.</div>
+            <div class="li">Guests may use only the guest_* namespace, never a real user id.</div>
+            <div class="li">Orders and payments use a self-or-admin guard.</div>
+          </div>
+          <div class="whybox">
+            <small>Why it matters</small>
+            <p>The most common access-control bug is trusting an id sent by the client. Here the server decides whose cart or wishlist a request may touch before the handler ever runs.</p>
+          </div>
+        </div>
+        <div class="cw-r">
+          <div class="code" style="flex:1">
+            <div class="codeh"><span class="d" style="background:#ff5f57"></span><span class="d" style="background:#febc2e"></span><span class="d" style="background:#28c840"></span><span class="cf">middleware/owner.js — resolveOwnerId</span></div>
+<pre><span class="k">if</span> (req.user) {
+  <span class="k">const</span> self = <span class="f">String</span>(req.user._id);
+  <span class="k">if</span> (claimedId &amp;&amp; <span class="f">String</span>(claimedId) !== self)
+    <span class="k">return</span> { error: <span class="n">403</span> };
+  <span class="k">return</span> { ownerId: self };        <span class="c">// always your own id</span>
+}
+
+<span class="c">// anonymous visitors: guest namespace only</span>
+<span class="k">if</span> (claimedId &amp;&amp; <span class="v">GUEST_ID</span>.<span class="f">test</span>(<span class="f">String</span>(claimedId)))
+  <span class="k">return</span> { ownerId: <span class="f">String</span>(claimedId) };
+
+<span class="k">return</span> { error: <span class="n">401</span> };</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ftr"><div><b>BlueShell</b> · Team E-Commerce Project</div><div class="pn">09 / 19</div></div>
+  </div>
+</section>
+
+<!-- ============ 10 · CODE 3 ============ -->
+<section class="slide">
+  <div class="pg">
+    <div class="hdr">
+      <svg class="lg" viewBox="0 0 64 64"><path d="M32 6c14.5 0 25 10.5 25 23.5C57 42 46.5 51 34 51c-9.5 0-17-6-17-14.5C17 29 23 23 30 23c5.5 0 9.5 3.5 9.5 8 0 3.8-2.8 6.5-6.2 6.5-2.6 0-4.6-1.7-4.6-4 0-2 1.5-3.5 3.4-3.5" fill="none" stroke="#2563eb" stroke-width="3.8" stroke-linecap="round"/><path d="M18.5 44C12 40 8.5 34 8.5 27 8.5 14.5 19 6 32 6" fill="none" stroke="#0ea5e9" stroke-width="3.8" stroke-linecap="round"/></svg>
+      <div class="nm">Blue<b>Shell</b></div><div class="sec">Code walkthrough 03</div>
+    </div>
+    <div class="body" style="top:150px">
+      <div class="cw">
+        <div class="cw-l">
+          <div class="num">WALKTHROUGH 03</div>
+          <h3>Every payment is proven with a signature</h3>
+          <div class="path">backend/services/razorpay.js · app.js</div>
+          <div style="margin-top:16px">
+            <div class="li">Checkout: HMAC_SHA256(order_id | payment_id, key_secret).</div>
+            <div class="li">Webhook: HMAC_SHA256 of the exact raw request body.</div>
+            <div class="li">Both compared in constant time against a hex allow-list.</div>
+            <div class="li">The raw body is mounted before the JSON parser.</div>
+          </div>
+          <div class="whybox">
+            <small>Why it matters</small>
+            <p>A fake "payment succeeded" call is the easiest way to steal from a store. Without the HMAC check, anyone who can POST could mark an order paid.</p>
+          </div>
+        </div>
+        <div class="cw-r">
+          <div class="code" style="flex:1">
+            <div class="codeh"><span class="d" style="background:#ff5f57"></span><span class="d" style="background:#febc2e"></span><span class="d" style="background:#28c840"></span><span class="cf">services/razorpay.js</span></div>
+<pre><span class="c">// amount and ids are read from our own records</span>
+<span class="f">safeEqualHex</span>(
+  <span class="f">hmacHex</span>(keySecret, <span class="s">`${orderId}|${paymentId}`</span>), signature);
+
+<span class="f">safeEqualHex</span>(<span class="f">hmacHex</span>(webhookSecret, rawBody), signature);
+
+<span class="k">function</span> <span class="f">safeEqualHex</span>(expected, actual) {
+  <span class="k">if</span> (!<span class="s">/^[a-f0-9]+$/i</span>.<span class="f">test</span>(actual)) <span class="k">return</span> <span class="k">false</span>;
+  <span class="k">const</span> a = Buffer.<span class="f">from</span>(expected, <span class="s">"hex"</span>);
+  <span class="k">const</span> b = Buffer.<span class="f">from</span>(actual, <span class="s">"hex"</span>);
+  <span class="k">return</span> a.length === b.length &amp;&amp;
+         crypto.<span class="f">timingSafeEqual</span>(a, b);  <span class="c">// constant time</span>
+}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ftr"><div><b>BlueShell</b> · Team E-Commerce Project</div><div class="pn">10 / 19</div></div>
+  </div>
+</section>
+
+<!-- ============ 11 · CODE 4 ============ -->
+<section class="slide">
+  <div class="pg">
+    <div class="hdr">
+      <svg class="lg" viewBox="0 0 64 64"><path d="M32 6c14.5 0 25 10.5 25 23.5C57 42 46.5 51 34 51c-9.5 0-17-6-17-14.5C17 29 23 23 30 23c5.5 0 9.5 3.5 9.5 8 0 3.8-2.8 6.5-6.2 6.5-2.6 0-4.6-1.7-4.6-4 0-2 1.5-3.5 3.4-3.5" fill="none" stroke="#2563eb" stroke-width="3.8" stroke-linecap="round"/><path d="M18.5 44C12 40 8.5 34 8.5 27 8.5 14.5 19 6 32 6" fill="none" stroke="#0ea5e9" stroke-width="3.8" stroke-linecap="round"/></svg>
+      <div class="nm">Blue<b>Shell</b></div><div class="sec">Code walkthrough 04</div>
+    </div>
+    <div class="body" style="top:150px">
+      <div class="cw">
+        <div class="cw-l">
+          <div class="num">WALKTHROUGH 04</div>
+          <h3>One winner per order, even under a race</h3>
+          <div class="path">backend/services/orderPayments.js</div>
+          <div style="margin-top:16px">
+            <div class="li">A proven payment is applied with one conditional update.</div>
+            <div class="li">The filter requires Pending and not Cancelled.</div>
+            <div class="li">The same update records the winning payment id.</div>
+            <div class="li">A loser sees "already paid", or gets refunded.</div>
+          </div>
+          <div class="whybox">
+            <small>Why it matters</small>
+            <p>The browser callback and the webhook can arrive at the same moment. A conditional update makes "pay once" a property of the database, not of timing.</p>
+          </div>
+        </div>
+        <div class="cw-r">
+          <div class="code" style="flex:1">
+            <div class="codeh"><span class="d" style="background:#ff5f57"></span><span class="d" style="background:#febc2e"></span><span class="d" style="background:#28c840"></span><span class="cf">services/orderPayments.js — markPaid</span></div>
+<pre><span class="k">const</span> paid = <span class="k">await</span> Order.<span class="f">findOneAndUpdate</span>(
+  { _id: orderId, paymentStatus: <span class="s">"Pending"</span>,
+    status: { <span class="v">$ne</span>: <span class="s">"Cancelled"</span> } },
+  { <span class="v">$set</span>: { paymentStatus: <span class="s">"Success"</span>, status: <span class="s">"Confirmed"</span>,
+            paymentExpiresAt: <span class="k">null</span>,
+            razorpayPaymentId: rzpPayment.id } },
+  { <span class="k">new</span>: <span class="k">true</span> }
+);
+
+<span class="k">if</span> (paid) {
+  <span class="k">await</span> <span class="f">recordPaymentSuccess</span>(payment._id, rzpPayment);
+  <span class="k">return</span> { outcome: <span class="s">"paid"</span> };
+}
+<span class="c">// otherwise: already paid, cancelled → refund, or processing</span></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ftr"><div><b>BlueShell</b> · Team E-Commerce Project</div><div class="pn">11 / 19</div></div>
+  </div>
+</section>
+
+<style>
+  .shot-page{display:grid;grid-template-columns:1fr 336px;gap:26px;height:100%}
+  .shot-page.rev{grid-template-columns:336px 1fr}
+  .big .fr img{height:404px}
+  .side{display:flex;flex-direction:column;gap:10px;min-width:0}
+  .statrow{display:flex;gap:8px}
+  .sp{flex:1;background:#fff;border:1px solid var(--line);border-radius:11px;padding:9px 11px;box-shadow:0 8px 20px rgba(12,40,70,.05)}
+  .sp b{display:block;font-size:19px;letter-spacing:-.7px;font-weight:800}
+  .sp span{font-size:8px;letter-spacing:1px;text-transform:uppercase;color:#93a6b8;font-weight:700}
+  .catlab{font-size:8.5px;letter-spacing:1.8px;text-transform:uppercase;font-weight:800;color:#93a6b8}
+  .catgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;flex:1;min-height:0}
+  .cat{position:relative;border-radius:11px;overflow:hidden;border:1px solid #dbe6f0;background:#eef4f9;box-shadow:0 10px 24px rgba(9,30,54,.12)}
+  .cat img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+  .cat::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(6,17,31,.68),transparent 56%)}
+  .cat em{position:absolute;left:9px;bottom:7px;z-index:2;font-style:normal;font-size:8.5px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;color:#e9f4ff}
+  .cap{margin-top:8px;font-size:9.2px;color:#8296a9;letter-spacing:.2px}
+
+  .pt{display:grid;grid-template-columns:322px 1fr;gap:26px;height:100%}
+  .copy{display:flex;flex-direction:column;min-width:0}
+  .copy p{font-size:12.3px;line-height:1.55;color:#3b5266}
+  .copy .chip{margin-bottom:12px}
+  .copy h3{font-size:19px;font-weight:800;letter-spacing:-.5px;line-height:1.2;margin-bottom:9px}
+  .mini{margin-top:14px;display:grid;gap:7px}
+  .mr{display:flex;justify-content:space-between;font-size:10.5px;padding:7px 10px;background:#f5f9fd;border:1px solid #e4eef7;border-radius:8px}
+  .mr dt{color:#7d93a8;font-weight:600}
+  .mr dd{color:#17324a;font-weight:700;text-align:right}
+
+  .adm{display:grid;grid-template-columns:1fr 330px;gap:26px;height:100%}
+  .mods{display:flex;flex-direction:column;gap:9px}
+  .md{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:10.5px;font-weight:700;color:#1d3348;box-shadow:0 8px 20px rgba(12,40,70,.05);display:flex;align-items:center;gap:8px}
+  .md i{width:6px;height:6px;border-radius:50%;background:#2563eb;flex:0 0 auto}
+  .md small{margin-left:auto;font-size:8px;color:#9aabbb;font-weight:600;letter-spacing:.4px;font-family:var(--mono)}
+</style>
+
+<!-- ============ 12 · SHOP ============ -->
+<section class="slide">
+  <div class="pg">
+    <div class="hdr">
+      <svg class="lg" viewBox="0 0 64 64"><path d="M32 6c14.5 0 25 10.5 25 23.5C57 42 46.5 51 34 51c-9.5 0-17-6-17-14.5C17 29 23 23 30 23c5.5 0 9.5 3.5 9.5 8 0 3.8-2.8 6.5-6.2 6.5-2.6 0-4.6-1.7-4.6-4 0-2 1.5-3.5 3.4-3.5" fill="none" stroke="#2563eb" stroke-width="3.8" stroke-linecap="round"/><path d="M18.5 44C12 40 8.5 34 8.5 27 8.5 14.5 19 6 32 6" fill="none" stroke="#0ea5e9" stroke-width="3.8" stroke-linecap="round"/></svg>
+      <div class="nm">Blue<b>Shell</b></div><div class="sec">Storefront · Shop</div>
+    </div>
+    <div class="ttl">
+      <div class="eb">Storefront</div>
+      <h2>Shop: browse, filter <span class="ac">and sort</span></h2>
+      <p class="lead">The live catalogue — 174 products across 14 categories, with discount badges and quick add-to-cart.</p>
+    </div>
+    <div class="body" style="top:186px">
+      <div class="shot-page">
+        <div class="big">
+          <div class="fr">
+            <div class="tb"><i></i><i></i><i></i><span class="u">blueshell-5vcx.onrender.com/shop</span></div>
+            <img src="screenshots/shop.png" alt="BlueShell shop page">
+          </div>
+          <div class="cap">Live store · filters, sorting and a product grid rendered from the API</div>
+        </div>
+        <div class="side">
+          <div class="statrow">
+            <div class="sp"><b>174</b><span>Products</span></div>
+            <div class="sp"><b>14</b><span>Categories</span></div>
+          </div>
+          <div class="catlab">Shop by category</div>
+          <div class="catgrid">
+            <figure class="cat"><img src="screenshots/category-electronics.png" alt="Electronics category"><em>Electronics</em></figure>
+            <figure class="cat"><img src="screenshots/category-fashion-men.png" alt="Fashion category"><em>Fashion</em></figure>
+            <figure class="cat"><img src="screenshots/category-sports.png" alt="Sports category"><em>Sports</em></figure>
+            <figure class="cat"><img src="screenshots/category-dresses.png" alt="Dresses category"><em>Dresses</em></figure>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ftr"><div><b>BlueShell</b> · Team E-Commerce Project</div><div class="pn">12 / 19</div></div>
+  </div>
+</section>
+
+<!-- ============ 13 · PRODUCT DETAILS ============ -->
+<section class="slide">
+  <div class="pg">
+    <div class="hdr">
+      <svg class="lg" viewBox="0 0 64 64"><path d="M32 6c14.5 0 25 10.5 25 23.5C57 42 46.5 51 34 51c-9.5 0-17-6-17-14.5C17 29 23 23 30 23c5.5 0 9.5 3.5 9.5 8 0 3.8-2.8 6.5-6.2 6.5-2.6 0-4.6-1.7-4.6-4 0-2 1.5-3.5 3.4-3.5" fill="none" stroke="#2563eb" stroke-width="3.8" stroke-linecap="round"/><path d="M18.5 44C12 40 8.5 34 8.5 27 8.5 14.5 19 6 32 6" fill="none" stroke="#0ea5e9" stroke-width="3.8" stroke-linecap="round"/></svg>
+      <div class="nm">Blue<b>Shell</b></div><div class="sec">Storefront · Product details</div>
+    </div>
+    <div class="ttl">
+      <div class="eb">Quick view</div>
+      <h2>Product details <span class="ac">at a glance</span></h2>
+    </div>
+    <div class="body" style="top:172px">
+      <div class="pt">
+        <div class="copy">
+          <div class="chip">Product quick view</div>
+          <h3>Everything a shopper needs to decide</h3>
+          <p>One panel shows price, discount, stock, delivery and returns — then adds straight to the cart or wishlist.</p>
+          <div class="mini">
+            <div class="li">Price, old price and a discount badge</div>
+            <div class="li">Live stock status from the product record</div>
+            <div class="li">Add to cart and save to wishlist</div>
+            <div class="li">Free-delivery and easy-returns messaging</div>
+            <div class="li">Rating and review count</div>
+          </div>
+        </div>
+        <div class="big">
+          <div class="fr">
+            <div class="tb"><i></i><i></i><i></i><span class="u">Product details</span></div>
+            <img src="screenshots/product-details.png" alt="BlueShell product details">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ftr"><div><b>BlueShell</b> · Team E-Commerce Project</div><div class="pn">13 / 19</div></div>
+  </div>
+</section>
+
+<!-- ============ 14 · CART ============ -->
+<section class="slide">
+  <div class="pg">
+    <div class="hdr">
+      <svg class="lg" viewBox="0 0 64 64"><path d="M32 6c14.5 0 25 10.5 25 23.5C57 42 46.5 51 34 51c-9.5 0-17-6-17-14.5C17 29 23 23 30 23c5.5 0 9.5 3.5 9.5 8 0 3.8-2.8 6.5-6.2 6.5-2.6 0-4.6-1.7-4.6-4 0-2 1.5-3.5 3.4-3.5" fill="none" stroke="#2563eb" stroke-width="3.8" stroke-linecap="round"/><path d="M18.5 44C12 40 8.5 34 8.5 27 8.5 14.5 19 6 32 6" fill="none" stroke="#0ea5e9" stroke-width="3.8" stroke-linecap="round"/></svg>
+      <div class="nm">Blue<b>Shell</b></div><div class="sec">Storefront · Cart</div>
+    </div>
+    <div class="ttl">
+      <div class="eb">Cart and checkout</div>
+      <h2>From cart to order <span class="ac">in one flow</span></h2>
+      <p class="lead">Quantity controls, coupons and a live summary sit inside the customer's account area.</p>
+    </div>
+    <div class="body" style="top:186px">
+      <div class="shot-page rev">
+        <div class="copy">
+          <div class="chip">Order summary</div>
+          <h3>A cart that stays in sync with the server</h3>
+          <p>Each line is stored per owner, so the cart survives a refresh — and a guest cart is merged into the account on sign-in.</p>
+          <div class="mini">
+            <div class="li">Quantity controls that recalculate totals</div>
+            <div class="li">Coupon codes applied to the summary</div>
+            <div class="li">Delivery fee and a free-shipping threshold</div>
+            <div class="li">Razorpay online payment or Cash on Delivery</div>
+            <div class="li">Orders, wishlist and tracking in one account</div>
+          </div>
+          <div class="cap" style="margin-top:12px">Account details are masked in this screenshot.</div>
+        </div>
+        <div class="big">
+          <div class="fr">
+            <div class="tb"><i></i><i></i><i></i><span class="u">blueshell-5vcx.onrender.com/cart</span></div>
+            <img src="screenshots/cart.png" alt="BlueShell shopping cart">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ftr"><div><b>BlueShell</b> · Team E-Commerce Project</div><div class="pn">14 / 19</div></div>
+  </div>
+</section>
+
+<!-- ============ 15 · ADMIN ============ -->
+<section class="slide">
+  <div class="pg">
+    <div class="hdr">
+      <svg class="lg" viewBox="0 0 64 64"><path d="M32 6c14.5 0 25 10.5 25 23.5C57 42 46.5 51 34 51c-9.5 0-17-6-17-14.5C17 29 23 23 30 23c5.5 0 9.5 3.5 9.5 8 0 3.8-2.8 6.5-6.2 6.5-2.6 0-4.6-1.7-4.6-4 0-2 1.5-3.5 3.4-3.5" fill="none" stroke="#2563eb" stroke-width="3.8" stroke-linecap="round"/><path d="M18.5 44C12 40 8.5 34 8.5 27 8.5 14.5 19 6 32 6" fill="none" stroke="#0ea5e9" stroke-width="3.8" stroke-linecap="round"/></svg>
+      <div class="nm">Blue<b>Shell</b></div><div class="sec">Admin dashboard</div>
+    </div>
+    <div class="ttl">
+      <div class="eb">Store management</div>
+      <h2>Admin: run <span class="ac">the whole store</span></h2>
+      <p class="lead">One workspace for the catalogue, orders, customers and payments — behind a server-enforced admin role.</p>
+    </div>
+    <div class="body" style="top:186px">
+      <div class="adm">
+        <div class="big">
+          <div class="fr">
+            <div class="tb"><i></i><i></i><i></i><span class="u">Admin · Products</span></div>
+            <img src="screenshots/admin-dashboard.png" alt="BlueShell admin dashboard" style="height:404px">
+          </div>
+          <div class="cap">Products view on the live deployment · account details masked</div>
+        </div>
+        <div class="mods">
+          <div class="md"><i></i>Products <small>CRUD</small></div>
+          <div class="md"><i></i>Orders <small>status</small></div>
+          <div class="md"><i></i>Customers <small>list</small></div>
+          <div class="md"><i></i>Categories <small>CRUD</small></div>
+          <div class="md"><i></i>Banners <small>links</small></div>
+          <div class="md"><i></i>Payments <small>refunds</small></div>
+          <div class="md"><i></i>Carts <small>view</small></div>
+          <div class="md"><i></i>Wishlists <small>view</small></div>
+          <div class="card" style="padding:11px 12px;margin-top:2px;background:#f5f9fd;box-shadow:none">
+            <div style="font-size:8px;letter-spacing:1.6px;text-transform:uppercase;color:#93a6b8;font-weight:800">Access control</div>
+            <div style="font-size:10.2px;color:#3b5266;line-height:1.45;margin-top:4px">Every admin route is mounted behind <b>authenticate + requireAdmin</b>, so the role is checked on the server — not just hidden in the UI.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ftr"><div><b>BlueShell</b> · Team E-Commerce Project</div><div class="pn">15 / 19</div></div>
+  </div>
+</section>
+
+<style>
+  .sec2{display:grid;grid-template-columns:1fr 1fr;gap:24px;height:calc(100% - 78px)}
+  .verified{position:absolute;left:62px;right:62px;bottom:60px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .vf{background:#0a1726;border-radius:12px;padding:10px 13px;display:flex;align-items:center;gap:9px}
+  .vf b{font-size:15px;font-weight:800;color:#7dd3fc;letter-spacing:-.5px;white-space:nowrap}
+  .vf span{font-size:8.2px;color:#9db4c8;line-height:1.3;letter-spacing:.3px}
+
+  .notes{display:grid;grid-template-columns:1fr 1fr;gap:24px;height:calc(100% - 40px)}
+  .ncol{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 21px;box-shadow:0 14px 32px rgba(12,40,70,.06);display:flex;flex-direction:column}
+  .nquote{margin-top:auto;padding-top:13px;border-top:1px solid #eef4f9;font-size:10px;line-height:1.5;color:#5b7085;font-style:italic}
+  .nquote b{color:#17324a;font-style:normal}
+  .ncol h3{font-size:11px;letter-spacing:1.7px;text-transform:uppercase;color:#2563eb;font-weight:800;margin-bottom:13px}
+  .ncol.b h3{color:#0d9488}
+  .nrow{display:flex;gap:10px;margin-bottom:11px}
+  .nrow:last-child{margin-bottom:0}
+  .nrow .b{width:21px;height:21px;border-radius:7px;background:#eef5fd;color:#2563eb;font-size:8.5px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:0 0 auto;font-family:var(--mono)}
+  .ncol.b .nrow .b{background:#e7f8f1;color:#0d9488}
+  .nrow b{font-size:11.4px;font-weight:800;color:#17324a;display:block;letter-spacing:-.1px}
+  .nrow p{font-size:9.7px;color:#5b7085;line-height:1.42;margin-top:2px}
+  .nnote{position:absolute;left:62px;right:62px;bottom:62px;font-size:9.6px;color:#8498aa;letter-spacing:.2px}
+
+  .team{display:grid;grid-template-columns:repeat(4,1fr);gap:17px;height:100%}
+  .tm{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 16px 38px rgba(12,40,70,.08);display:flex;flex-direction:column}
+  .tm img{width:100%;height:290px;object-fit:cover;display:block;background:#eef4f9}
+  .tm .tx{padding:14px 16px 16px;border-top:3px solid #2563eb}
+  .tm:nth-child(2) .tx{border-top-color:#0ea5e9}
+  .tm:nth-child(3) .tx{border-top-color:#10b981}
+  .tm:nth-child(4) .tx{border-top-color:#7c3aed}
+  .tm h3{font-size:15.5px;font-weight:800;letter-spacing:-.3px}
+  .tm span{display:block;font-size:8.6px;letter-spacing:1.4px;text-transform:uppercase;color:#2563eb;font-weight:800;margin-top:4px}
+  .tm p{font-size:9.6px;color:#6b8094;line-height:1.4;margin-top:7px}
+
+  .explore{background:#06111f;color:#f8fafc}
+  .explore .g{position:absolute;inset:0;background-image:linear-gradient(rgba(148,163,184,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.06) 1px,transparent 1px);background-size:54px 54px;-webkit-mask-image:radial-gradient(closest-side at 50% 40%,#000,transparent);mask-image:radial-gradient(closest-side at 50% 40%,#000,transparent)}
+  .explore .ga{position:absolute;width:760px;height:600px;left:50%;top:-220px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(37,99,235,.35),transparent)}
+  .ex{position:absolute;inset:0;padding:50px 62px 40px;display:flex;flex-direction:column}
+  .ex-top{display:flex;align-items:center;gap:10px}
+  .ex-grid{display:grid;grid-template-columns:1fr 286px;gap:44px;margin-top:26px;align-items:center;flex:1}
+  .ex h1{font-size:52px;line-height:1.02;letter-spacing:-2.4px;font-weight:800}
+  .ex h1 span{color:#7dd3fc}
+  .ex .sub{font-size:13.6px;line-height:1.6;color:#b9cbdc;margin-top:12px;max-width:520px}
+  .lcards{display:grid;gap:11px;margin-top:22px;max-width:560px}
+  .lc{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.05);border:1px solid rgba(148,163,184,.2);border-radius:13px;padding:12px 15px}
+  .lc .ic{width:32px;height:32px;border-radius:9px;background:rgba(37,99,235,.2);border:1px solid rgba(125,211,252,.24);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .lc small{display:block;font-size:8px;letter-spacing:1.6px;text-transform:uppercase;color:#7d93a9;margin-bottom:2px}
+  .lc b{font-size:13px;color:#eaf2fb;font-weight:600;letter-spacing:-.1px}
+  .lc .go{margin-left:auto;color:#7dd3fc;font-weight:800}
+  .qr{background:#fff;border-radius:16px;padding:11px;text-align:center;box-shadow:0 22px 54px rgba(0,0,0,.45)}
+  .qr img{width:100%;display:block;border-radius:6px}
+  .qr span{display:block;font-size:8.2px;letter-spacing:1.5px;text-transform:uppercase;color:#5b7085;font-weight:800;margin-top:8px}
+  .ex-foot{margin-top:auto;border-top:1px solid rgba(148,163,184,.18);padding-top:13px;display:flex;justify-content:space-between;align-items:center}
+  .ex-foot .tag{font-size:9.5px;letter-spacing:1.7px;text-transform:uppercase;color:#7dd3fc;font-weight:800}
+  .ex-foot .sm{font-size:9px;color:#8095a9;letter-spacing:.4px}
+</style>
+
+<!-- ============ 16 · SECURITY ============ -->
+<section class="slide">
+  <div class="pg">
+    <div class="hdr">
+      <svg class="lg" viewBox="0 0 64 64"><path d="M32 6c14.5 0 25 10.5 25 23.5C57 42 46.5 51 34 51c-9.5 0-17-6-17-14.5C17 29 23 23 30 23c5.5 0 9.5 3.5 9.5 8 0 3.8-2.8 6.5-6.2 6.5-2.6 0-4.6-1.7-4.6-4 0-2 1.5-3.5 3.4-3.5" fill="none" stroke="#2563eb" stroke-width="3.8" stroke-linecap="round"/><path d="M18.5 44C12 40 8.5 34 8.5 27 8.5 14.5 19 6 32 6" fill="none" stroke="#0ea5e9" stroke-width="3.8" stroke-linecap="round"/></svg>
+      <div class="nm">Blue<b>Shell</b></div><div class="sec">Security &amp; engineering</div>
+    </div>
+    <div class="ttl">
+      <div class="eb">Built with safe defaults</div>
+      <h2>Security is a server concern, <span class="ac">not a UI one</span></h2>
+    </div>
+    <div class="body">
+      <div class="sec2">
+        <div class="fc" style="height:100%">
+          <div class="fh">
+            <span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <div><h3>Accounts and access</h3><small>Authentication</small></div>
+          </div>
+          <div class="li">JWT auth with a database-checked token version</div>
+          <div class="li">Passwords hashed with bcrypt — never stored in plain text</div>
+          <div class="li">Admin role enforced on every admin route</div>
+          <div class="li">Ownership guards on cart, wishlist, orders and payments</div>
+          <div class="li">Rate limits on sign-in, registration and contact</div>
+          <div class="li">Input, id, URL and body validation on the API</div>
+          <div class="li">Secrets kept in env files, never committed</div>
+          <div class="fmeta"><span><b>Server-enforced</b></span><span><b>bcrypt</b></span><span><b>Fail-fast config</b></span></div>
+        </div>
+        <div class="fc b" style="height:100%">
+          <div class="fh">
+            <span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2.2" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg></span>
+            <div><h3>Payments and quality</h3><small>Financial safety</small></div>
+          </div>
+          <div class="li">Order amount always read from the database</div>
+          <div class="li">HMAC signatures compared in constant time</div>
+          <div class="li">Idempotent webhooks with event-id dedupe</div>
+          <div class="li">Automatic refunds for late or duplicate payments</div>
+          <div class="li">Fail-fast config: a weak JWT secret refuses to boot</div>
+          <div class="li">615 automated tests across 20 suites</div>
+          <div class="li">A fake gateway client — tests never touch the network</div>
+          <div class="fmeta"><span><b>HMAC · SHA-256</b></span><span><b>Constant-time</b></span><span><b>Idempotent</b></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="verified">
+      <div class="vf"><b>20/20</b><span>test suites passing · Jest</span></div>
+      <div class="vf"><b>615</b><span>tests passing · Supertest</span></div>
+      <div class="vf"><b>81</b><span>REST endpoints reviewed</span></div>
+      <div class="vf"><b>174</b><span>live products in the store</span></div>
+    </div>
+    <div class="ftr"><div><b>BlueShell</b> · Team E-Commerce Project</div><div class="pn">16 / 19</div></div>
+  </div>
+</section>
+
+<!-- ============ 17 · NOTES & ROADMAP ============ -->
+<section class="slide">
+  <div class="pg">
+    <div class="hdr">
+      <svg class="lg" viewBox="0 0 64 64"><path d="M32 6c14.5 0 25 10.5 25 23.5C57 42 46.5 51 34 51c-9.5 0-17-6-17-14.5C17 29 23 23 30 23c5.5 0 9.5 3.5 9.5 8 0 3.8-2.8 6.5-6.2 6.5-2.6 0-4.6-1.7-4.6-4 0-2 1.5-3.5 3.4-3.5" fill="none" stroke="#2563eb" stroke-width="3.8" stroke-linecap="round"/><path d="M18.5 44C12 40 8.5 34 8.5 27 8.5 14.5 19 6 32 6" fill="none" stroke="#0ea5e9" stroke-width="3.8" stroke-linecap="round"/></svg>
+      <div class="nm">Blue<b>Shell</b></div><div class="sec">Notes &amp; roadmap</div>
+    </div>
+    <div class="ttl">
+      <div class="eb">Honest engineering notes</div>
+      <h2>What we learned <span class="ac">and what is next</span></h2>
+    </div>
+    <div class="body">
+      <div class="notes">
+        <div class="ncol">
+          <h3>What we learned</h3>
+          <div class="nrow"><span class="b">01</span><div><b>Sessions with real revocation</b><p>Designing token auth where signing out actually ends every session, immediately.</p></div></div>
+          <div class="nrow"><span class="b">02</span><div><b>Webhooks are at-least-once</b><p>Every payment write had to be conditional, so a replay can only ever apply once.</p></div></div>
+          <div class="nrow"><span class="b">03</span><div><b>Test security first</b><p>Writing the auth and ownership tests before the routes kept the guards honest.</p></div></div>
+          <div class="nrow"><span class="b">04</span><div><b>Document the decisions</b><p>Short ADRs and a follow-up list stopped the team from re-litigating the same calls.</p></div></div>
+          <p class="nquote">The biggest lesson: make the hard parts — <b>authentication and money</b> — testable before they ship.</p>
+        </div>
+        <div class="ncol b">
+          <h3>What is next</h3>
+          <div class="nrow"><span class="b">01</span><div><b>Stock and inventory</b><p>Validate stock at checkout, decrement on success and restore on cancel.</p></div></div>
+          <div class="nrow"><span class="b">02</span><div><b>Price integrity</b><p>Charge the current database price, not the price snapshotted in the cart.</p></div></div>
+          <div class="nrow"><span class="b">03</span><div><b>CORS and security headers</b><p>Restrict origins to known hosts and add Helmet with a strict CSP.</p></div></div>
+          <div class="nrow"><span class="b">04</span><div><b>Pagination everywhere</b><p>Cap list endpoints and replace full-collection scans with aggregations.</p></div></div>
+          <div class="nrow"><span class="b">05</span><div><b>Account polish and CI</b><p>Forgot-password flow, a stronger minimum length, and GitHub Actions checks.</p></div></div>
+        </div>
+      </div>
+      <div class="nnote">Each item is tracked in <b>docs/follow-ups.md</b>, alongside the tests that already cover today's behaviour.</div>
+    </div>
+    <div class="ftr"><div><b>BlueShell</b> · Team E-Commerce Project</div><div class="pn">17 / 19</div></div>
+  </div>
+</section>
+
+<!-- ============ 18 · TEAM ============ -->
+<section class="slide">
+  <div class="pg">
+    <div class="hdr">
+      <svg class="lg" viewBox="0 0 64 64"><path d="M32 6c14.5 0 25 10.5 25 23.5C57 42 46.5 51 34 51c-9.5 0-17-6-17-14.5C17 29 23 23 30 23c5.5 0 9.5 3.5 9.5 8 0 3.8-2.8 6.5-6.2 6.5-2.6 0-4.6-1.7-4.6-4 0-2 1.5-3.5 3.4-3.5" fill="none" stroke="#2563eb" stroke-width="3.8" stroke-linecap="round"/><path d="M18.5 44C12 40 8.5 34 8.5 27 8.5 14.5 19 6 32 6" fill="none" stroke="#0ea5e9" stroke-width="3.8" stroke-linecap="round"/></svg>
+      <div class="nm">Blue<b>Shell</b></div><div class="sec">Meet the team</div>
+    </div>
+    <div class="ttl">
+      <div class="eb">Meet the team</div>
+      <h2>Four developers, <span class="ac">one product</span></h2>
+      <p class="lead">BlueShell was designed, built and shipped together — from the database schema to the storefront copy.</p>
+    </div>
+    <div class="body" style="top:190px">
+      <div class="team">
+        <div class="tm"><img src="team/hariharan.png" alt="Hariharan"><div class="tx"><h3>Hariharan</h3><span>Founder &amp; Engineering</span><p>Project direction and the engineering behind the platform.</p></div></div>
+        <div class="tm"><img src="team/kaviarasu.png" alt="Kaviarasu"><div class="tx"><h3>Kaviarasu</h3><span>Design Lead</span><p>Storefront design, visual system and the shopping experience.</p></div></div>
+        <div class="tm"><img src="team/danush.png" alt="Danush Kumar"><div class="tx"><h3>Danush Kumar</h3><span>Growth &amp; Partnerships</span><p>Positioning, outreach and getting BlueShell in front of people.</p></div></div>
+        <div class="tm"><img src="team/dhanush.png" alt="Dhanush"><div class="tx"><h3>Dhanush</h3><span>Customer Experience</span><p>Customer journeys, feedback and day-to-day support.</p></div></div>
+      </div>
+    </div>
+    <div class="ftr"><div><b>BlueShell</b> · Team E-Commerce Project</div><div class="pn">18 / 19</div></div>
+  </div>
+</section>
+
+<!-- ============ 19 · EXPLORE ============ -->
+<section class="slide explore">
+  <div class="g"></div><div class="ga"></div>
+  <div class="ex">
+    <div class="ex-top">
+      <svg viewBox="0 0 64 64" style="width:30px;height:30px"><path d="M32 6c14.5 0 25 10.5 25 23.5C57 42 46.5 51 34 51c-9.5 0-17-6-17-14.5C17 29 23 23 30 23c5.5 0 9.5 3.5 9.5 8 0 3.8-2.8 6.5-6.2 6.5-2.6 0-4.6-1.7-4.6-4 0-2 1.5-3.5 3.4-3.5" fill="none" stroke="#7dd3fc" stroke-width="3.8" stroke-linecap="round"/><path d="M18.5 44C12 40 8.5 34 8.5 27 8.5 14.5 19 6 32 6" fill="none" stroke="#2563eb" stroke-width="3.8" stroke-linecap="round"/></svg>
+      <div class="cov-brand" style="font-size:17px">Blue<span>Shell</span></div>
+      <div class="pill" style="margin-left:auto"><i></i>Live store</div>
+    </div>
+
+    <div class="ex-grid">
+      <div>
+        <div class="cov-ey">Explore BlueShell</div>
+        <h1 style="margin-top:10px">See it live.<br><span>Or read the code.</span></h1>
+        <p class="sub">The deployed store, the full source and the admin dashboard are all one click away. Scan the code or follow a link.</p>
+        <div class="lcards">
+          <div class="lc">
+            <span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></span>
+            <div><small>Live demo</small><b>blueshell-5vcx.onrender.com</b></div><span class="go">→</span>
+          </div>
+          <div class="lc">
+            <span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="#7dd3fc"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.1-1.47-1.1-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg></span>
+            <div><small>Source code</small><b>github.com/KaviArasu37/BlueShell</b></div><span class="go">→</span>
+          </div>
+        </div>
+      </div>
+      <div class="qr">
+        <img src="screenshots/qr-demo.png" alt="QR code to the live BlueShell store">
+        <span>Scan to open the store</span>
+      </div>
+    </div>
+
+    <div class="ex-foot">
+      <div class="tag">Built together, designed for better shopping</div>
+      <div class="sm">Node.js · Express · MongoDB · Razorpay &nbsp;·&nbsp; 2026</div>
+    </div>
+  </div>
+</section>
+
+
+</body>
+</html>
