@@ -40,7 +40,7 @@ plan, and hashtags. Swap in your own voice where it feels natural.
 > We also wrote down what's *not* finished yet â€” stock validation, price-locking at
 > checkout, stricter CORS â€” because shipping honestly beats pretending.
 >
-> ðŸ‘‰ Try it: https://blueshell.onrender.com
+> ðŸ‘‰ Try it: https://blue-shell-main-mhix.vercel.app
 > ðŸ‘‰ Read the code: https://github.com/KaviArasu37/BlueShell
 >
 > If you're learning full-stack, my biggest takeaway: **test authentication and money
@@ -68,7 +68,7 @@ plan, and hashtags. Swap in your own voice where it feels natural.
 >
 > Built by four people, start to finish. Try it ðŸ‘‡
 >
-> ðŸ›’ https://blueshell.onrender.com
+> ðŸ›’ https://blue-shell-main-mhix.vercel.app
 > ðŸ’» https://github.com/KaviArasu37/BlueShell
 >
 > #FullStackDevelopment #MERN #WebDevelopment #NodeJS #MongoDB #BuildInPublic
@@ -136,4 +136,5 @@ Do **not** claim PCI compliance, production-scale traffic, or â€œbank-grade�
 The accurate, impressive facts are: revocable sessions, ownership guards,
 HMAC-verified and idempotent payments, 615 passing tests, and a genuinely working
 admin panel. Those are strong enough â€” and they're all true.
+
 

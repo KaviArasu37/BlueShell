@@ -3,7 +3,7 @@
 A modern full-stack e-commerce platform featuring a customer storefront and an admin dashboard, built with **Node.js, Express.js, MongoDB and JavaScript**.
 
 <p align="center">
-  <a href="https://blueshell.onrender.com/"><strong>ðŸŒ Live Demo</strong></a> Â·
+  <a href="https://blue-shell-main-mhix.vercel.app/"><strong>ðŸŒ Live Demo</strong></a> Â·
   <a href="https://github.com/KaviArasu37/BlueShell"><strong>ðŸ’» GitHub Repository</strong></a>
 </p>
 
@@ -71,7 +71,7 @@ Admin access is enforced on the server; non-admin users are redirected back to t
 
 Experience BlueShell here:
 
-[https://blueshell.onrender.com/](https://blueshell.onrender.com/)
+[https://blue-shell-main-mhix.vercel.app/](https://blue-shell-main-mhix.vercel.app/)
 
 ## âš™ï¸ Local Setup
 
@@ -168,4 +168,5 @@ Never commit `.env` files, API keys, passwords or other sensitive credentials.
 <p align="center">
   <strong>BlueShell â€“ Built Together, Designed for Better Shopping ðŸš</strong>
 </p>
+
 
