@@ -1,17 +1,17 @@
-# 🐚 BlueShell – E-Commerce Platform
+﻿# ðŸš BlueShell â€“ E-Commerce Platform
 
 A modern full-stack e-commerce platform featuring a customer storefront and an admin dashboard, built with **Node.js, Express.js, MongoDB and JavaScript**.
 
 <p align="center">
-  <a href="https://blueshell-5vcx.onrender.com/"><strong>🌐 Live Demo</strong></a> ·
-  <a href="https://github.com/KaviArasu37/BlueShell"><strong>💻 GitHub Repository</strong></a>
+  <a href="https://blueshell.onrender.com/"><strong>ðŸŒ Live Demo</strong></a> Â·
+  <a href="https://github.com/KaviArasu37/BlueShell"><strong>ðŸ’» GitHub Repository</strong></a>
 </p>
 
-## 📌 About the Project
+## ðŸ“Œ About the Project
 
 BlueShell is a team-developed e-commerce web application designed to provide a seamless online shopping experience. It includes a customer-facing storefront and an administrative dashboard for managing products, orders and customer-related operations.
 
-## ✨ Key Features
+## âœ¨ Key Features
 
 - User Registration and Login
 - JWT-Based Authentication
@@ -25,7 +25,7 @@ BlueShell is a team-developed e-commerce web application designed to provide a s
 - User-Specific Data Management
 - API Security and Rate Limiting
 
-## 🛠️ Tech Stack
+## ðŸ› ï¸ Tech Stack
 
 | Category        | Technologies            |
 | --------------- | ----------------------- |
@@ -38,7 +38,7 @@ BlueShell is a team-developed e-commerce web application designed to provide a s
 | Testing         | Jest, Supertest         |
 | Deployment      | Render                  |
 
-## 📸 Screenshots
+## ðŸ“¸ Screenshots
 
 | Home | Shop |
 | --- | --- |
@@ -48,7 +48,7 @@ BlueShell is a team-developed e-commerce web application designed to provide a s
 | --- | --- |
 | ![BlueShell product details](docs/screenshots/product-details.png) | ![BlueShell shopping cart](docs/screenshots/cart.png) |
 
-## 🛡️ Admin Dashboard
+## ðŸ›¡ï¸ Admin Dashboard
 
 ![BlueShell admin dashboard](docs/screenshots/admin-dashboard.png)
 
@@ -67,13 +67,13 @@ The dashboard covers:
 
 Admin access is enforced on the server; non-admin users are redirected back to the account page.
 
-## 🚀 Live Demo
+## ðŸš€ Live Demo
 
 Experience BlueShell here:
 
-[https://blueshell-5vcx.onrender.com/](https://blueshell-5vcx.onrender.com/)
+[https://blueshell.onrender.com/](https://blueshell.onrender.com/)
 
-## ⚙️ Local Setup
+## âš™ï¸ Local Setup
 
 ### Prerequisites
 
@@ -108,7 +108,7 @@ Application URL: [http://localhost:5000](http://localhost:5000)
 
 **Important:** The `npm run seed` command drops all collections in the database specified by `MONGO_URI`. Never execute it against a shared or production database.
 
-## 🧪 Testing
+## ðŸ§ª Testing
 
 Run the backend tests:
 
@@ -119,7 +119,7 @@ npm test
 
 Testing is implemented using Jest, Supertest and an in-memory MongoDB environment.
 
-## 👥 Meet the Team
+## ðŸ‘¥ Meet the Team
 
 <table>
   <tr>
@@ -146,14 +146,14 @@ Testing is implemented using Jest, Supertest and an in-memory MongoDB environmen
   </tr>
 </table>
 
-## 📚 Documentation
+## ðŸ“š Documentation
 
-- [Project Portfolio (PDF)](docs/BlueShell-Project-Portfolio.pdf) — 19-page visual walkthrough of the product, architecture and code
+- [Project Portfolio (PDF)](docs/BlueShell-Project-Portfolio.pdf) â€” 19-page visual walkthrough of the product, architecture and code
 - [Payment Integration & Webhooks](docs/payments.md)
 - [Authentication Architecture](docs/adr/0001-auth-bearer-jwt.md)
 - [Pre-deployment Checks & Known Issues](docs/follow-ups.md)
 
-## 🔐 Security
+## ðŸ” Security
 
 - JWT-based authentication.
 - Protected administrative endpoints.
@@ -166,5 +166,6 @@ Never commit `.env` files, API keys, passwords or other sensitive credentials.
 ---
 
 <p align="center">
-  <strong>BlueShell – Built Together, Designed for Better Shopping 🐚</strong>
+  <strong>BlueShell â€“ Built Together, Designed for Better Shopping ðŸš</strong>
 </p>
+
